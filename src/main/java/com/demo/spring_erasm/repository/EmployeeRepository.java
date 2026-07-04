@@ -8,4 +8,6 @@ import com.demo.spring_erasm.entity.Employee;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
+	boolean existsByEmployeeCode(String employeeCode);
+
 }

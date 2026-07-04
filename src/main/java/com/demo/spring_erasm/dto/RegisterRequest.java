@@ -6,7 +6,10 @@ public class RegisterRequest {
 	private String employeeCode;
 	private String email;
 	private String password;
-	private String role;
+	private String roleName;
+	private String designation;
+	private String department;
+	private String phoneNumber;
 
 	public String getEmployeeName() {
 		return employeeName;
@@ -40,12 +43,36 @@ public class RegisterRequest {
 		this.password = password;
 	}
 
-	public String getRole() {
-		return role;
+	public String getRoleName() {
+		return roleName;
 	}
 
-	public void setRole(String role) {
-		this.role = role;
+	public void setRoleName(String roleName) {
+		this.roleName = roleName;
+	}
+
+	public String getDesignation() {
+		return designation;
+	}
+
+	public void setDesignation(String designation) {
+		this.designation = designation;
+	}
+
+	public String getDepartment() {
+		return department;
+	}
+
+	public void setDepartment(String department) {
+		this.department = department;
+	}
+
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
+
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
 	}
 
 }
