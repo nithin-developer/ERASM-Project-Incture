@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.FieldError;
@@ -100,6 +101,15 @@ public class GlobalExceptionHandler {
 		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
 
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<ApiResponse<Object>> handleAccessDeniedException(AccessDeniedException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, "You do not have permission to access this resource.",
+				null);
+
+		return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
 	}
 
 	@ExceptionHandler(Exception.class)

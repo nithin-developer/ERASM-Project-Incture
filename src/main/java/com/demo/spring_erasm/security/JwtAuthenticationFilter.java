@@ -26,7 +26,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 	private String extractJwtToken(HttpServletRequest request) {
 		String token = request.getHeader("Authorization");
-		if (token != null && token.startsWith("Bearer")) {
+		if (token != null && token.startsWith("Bearer ")) {
 			return token.substring(7);
 		}
 		return null;
