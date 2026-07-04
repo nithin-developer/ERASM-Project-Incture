@@ -25,11 +25,15 @@ public abstract class BaseEntity {
 	protected void onCreate() {
 		createdAt = LocalDateTime.now();
 		updatedAt = LocalDateTime.now();
+
+		createdBy = "SYSTEM";
+		updatedBy = "SYSTEM";
 	}
 
 	@PreUpdate
 	protected void onUpdate() {
 		updatedAt = LocalDateTime.now();
+		updatedBy = "SYSTEM";
 	}
 
 	public LocalDateTime getCreatedAt() {

@@ -8,10 +8,12 @@ import com.demo.spring_erasm.dto.RegisterRequest;
 import com.demo.spring_erasm.entity.Employee;
 import com.demo.spring_erasm.entity.Role;
 import com.demo.spring_erasm.entity.User;
+import com.demo.spring_erasm.exception.EmployeeAlreadyExistsException;
+import com.demo.spring_erasm.exception.RoleNotFoundException;
+import com.demo.spring_erasm.exception.UserAlreadyExistsException;
 import com.demo.spring_erasm.repository.EmployeeRepository;
 import com.demo.spring_erasm.repository.RoleRepository;
 import com.demo.spring_erasm.repository.UserRepository;
-import com.demo.spring_erasm.utils.ApiResponse;
 
 @Service
 public class AuthService {
@@ -28,21 +30,18 @@ public class AuthService {
 	@Autowired
 	private PasswordEncoder passwordEncoder;
 
-	public ApiResponse<String> register(RegisterRequest request) {
+	public User register(RegisterRequest request) {
 
 		if (userRepository.existsByEmail(request.getEmail())) {
-			return new ApiResponse<>(false, "Email already exists.", null);
+			throw new UserAlreadyExistsException("Email already exists.");
 		}
 
 		if (employeeRepository.existsByEmployeeCode(request.getEmployeeCode())) {
-			return new ApiResponse<>(false, "Employee code already exists.", null);
+			throw new EmployeeAlreadyExistsException("Employee code already exists.");
 		}
 
-		Role role = roleRepository.findByRoleName(request.getRoleName()).orElse(null);
-
-		if (role == null) {
-			return new ApiResponse<>(false, "Role not found.", null);
-		}
+		Role role = roleRepository.findByRoleName(request.getRoleName())
+				.orElseThrow(() -> new RoleNotFoundException("Role '" + request.getRoleName() + "' not found."));
 
 		Employee employee = new Employee();
 
@@ -65,7 +64,7 @@ public class AuthService {
 
 		userRepository.save(user);
 
-		return new ApiResponse<>(true, "User registered successfully.", null);
+		return user;
 
 	}
 }
