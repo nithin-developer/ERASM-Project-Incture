@@ -1,10 +1,16 @@
 package com.demo.spring_erasm.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.demo.spring_erasm.dto.LoginRequest;
+import com.demo.spring_erasm.dto.LoginResponse;
 import com.demo.spring_erasm.dto.RegisterRequest;
+import com.demo.spring_erasm.dto.RegisterResponse;
 import com.demo.spring_erasm.entity.Employee;
 import com.demo.spring_erasm.entity.Role;
 import com.demo.spring_erasm.entity.User;
@@ -14,6 +20,7 @@ import com.demo.spring_erasm.exception.UserAlreadyExistsException;
 import com.demo.spring_erasm.repository.EmployeeRepository;
 import com.demo.spring_erasm.repository.RoleRepository;
 import com.demo.spring_erasm.repository.UserRepository;
+import com.demo.spring_erasm.security.JwtService;
 
 @Service
 public class AuthService {
@@ -30,7 +37,13 @@ public class AuthService {
 	@Autowired
 	private PasswordEncoder passwordEncoder;
 
-	public User register(RegisterRequest request) {
+	@Autowired
+	private AuthenticationManager authenticationManager;
+
+	@Autowired
+	private JwtService jwtService;
+
+	public RegisterResponse register(RegisterRequest request) {
 
 		if (userRepository.existsByEmail(request.getEmail())) {
 			throw new UserAlreadyExistsException("Email already exists.");
@@ -64,7 +77,35 @@ public class AuthService {
 
 		userRepository.save(user);
 
-		return user;
+		RegisterResponse registerResponse = new RegisterResponse();
+
+		registerResponse.setUserId(user.getUserId());
+		registerResponse.setEmail(user.getEmail());
+		registerResponse.setEmployeeCode(user.getEmployee().getEmployeeCode());
+		registerResponse.setEmployeeName(user.getEmployee().getEmployeeName());
+		registerResponse.setRole(user.getEmployee().getRole());
+
+		return registerResponse;
+
+	}
+
+	public LoginResponse login(LoginRequest loginRequest) {
+
+		authenticationManager.authenticate(
+				new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
+
+		User user = userRepository.findByEmail(loginRequest.getEmail())
+				.orElseThrow(() -> new UsernameNotFoundException("User not found."));
+
+		String token = jwtService.generateToken(user.getEmail());
+		LoginResponse response = new LoginResponse();
+
+		response.setEmail(user.getEmail());
+		response.setEmployeeName(user.getEmployee().getEmployeeName());
+		response.setRole(user.getEmployee().getRole());
+		response.setToken(token);
+
+		return response;
 
 	}
 }

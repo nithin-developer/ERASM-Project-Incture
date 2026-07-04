@@ -1,10 +1,12 @@
 package com.demo.spring_erasm.dto;
 
+import com.demo.spring_erasm.entity.Role;
+
 public class LoginResponse {
 
 	private String employeeName;
 	private String email;
-	private String role;
+	private Role role;
 	private String token;
 
 	public String getEmployeeName() {
@@ -23,11 +25,11 @@ public class LoginResponse {
 		this.email = email;
 	}
 
-	public String getRole() {
+	public Role getRole() {
 		return role;
 	}
 
-	public void setRole(String role) {
+	public void setRole(Role role) {
 		this.role = role;
 	}
 

@@ -8,9 +8,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.demo.spring_erasm.dto.LoginRequest;
+import com.demo.spring_erasm.dto.LoginResponse;
 import com.demo.spring_erasm.dto.RegisterRequest;
 import com.demo.spring_erasm.dto.RegisterResponse;
-import com.demo.spring_erasm.entity.User;
 import com.demo.spring_erasm.service.AuthService;
 import com.demo.spring_erasm.utils.ApiResponse;
 
@@ -24,19 +25,28 @@ public class AuthController {
 	@PostMapping("/register")
 	public ResponseEntity<ApiResponse<RegisterResponse>> register(@RequestBody RegisterRequest registerRequest) {
 
-		User user = authService.register(registerRequest);
-
-		RegisterResponse registerResponse = new RegisterResponse();
-
-		registerResponse.setUserId(user.getUserId());
-		registerResponse.setEmail(user.getEmail());
-		registerResponse.setEmployeeCode(user.getEmployee().getEmployeeCode());
-		registerResponse.setEmployeeName(user.getEmployee().getEmployeeName());
-		registerResponse.setRole(user.getEmployee().getRole());
+		RegisterResponse registerResponse = authService.register(registerRequest);
 
 		ApiResponse<RegisterResponse> response = new ApiResponse<>(true, "User registered successfully.",
 				registerResponse);
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
+
+	@PostMapping("/login")
+	public ResponseEntity<ApiResponse<LoginResponse>> login(@RequestBody LoginRequest loginRequest) {
+
+		LoginResponse loginResponse = authService.login(loginRequest);
+
+		ApiResponse<LoginResponse> response = new ApiResponse<LoginResponse>(true, "User logged in successfully",
+				loginResponse);
+
+		return ResponseEntity.status(HttpStatus.OK).body(response);
+	}
+
+	@PostMapping("/logout")
+	public ResponseEntity<ApiResponse<String>> logout() {
+
+		return ResponseEntity.ok(new ApiResponse<>(true, "Logout successful.", null));
 	}
 }
