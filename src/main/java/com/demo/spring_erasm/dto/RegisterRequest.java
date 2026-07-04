@@ -1,12 +1,14 @@
 package com.demo.spring_erasm.dto;
 
+import com.demo.spring_erasm.enums.RoleName;
+
 public class RegisterRequest {
 
 	private String employeeName;
 	private String employeeCode;
 	private String email;
 	private String password;
-	private String roleName;
+	private RoleName roleName;
 	private String designation;
 	private String department;
 	private String phoneNumber;
@@ -43,11 +45,11 @@ public class RegisterRequest {
 		this.password = password;
 	}
 
-	public String getRoleName() {
+	public RoleName getRoleName() {
 		return roleName;
 	}
 
-	public void setRoleName(String roleName) {
+	public void setRoleName(RoleName roleName) {
 		this.roleName = roleName;
 	}
 
