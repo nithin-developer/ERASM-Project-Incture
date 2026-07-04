@@ -1,6 +1,7 @@
 package com.demo.spring_erasm.dto.employee;
 
 import com.demo.spring_erasm.entity.Role;
+import com.demo.spring_erasm.enums.RoleName;
 
 public class EmployeeResponse {
 
@@ -20,7 +21,7 @@ public class EmployeeResponse {
 
 	private String phoneNumber;
 
-	private Role role;
+	private RoleName role;
 
 	public Long getEmployeeId() {
 		return employeeId;
@@ -86,11 +87,11 @@ public class EmployeeResponse {
 		this.phoneNumber = phoneNumber;
 	}
 
-	public Role getRole() {
+	public RoleName getRole() {
 		return role;
 	}
 
-	public void setRole(Role role) {
+	public void setRole(RoleName role) {
 		this.role = role;
 	}
 

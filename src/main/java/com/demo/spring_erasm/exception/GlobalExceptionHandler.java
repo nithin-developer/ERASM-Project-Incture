@@ -72,7 +72,7 @@ public class GlobalExceptionHandler {
 	}
 
 	@ExceptionHandler(UserNotFoundException.class)
-	public ResponseEntity<ApiResponse<Object>> handleUsernameNotFoundException(UserNotFoundException ex) {
+	public ResponseEntity<ApiResponse<Object>> handleUserNotFoundException(UserNotFoundException ex) {
 
 		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
 
@@ -92,6 +92,14 @@ public class GlobalExceptionHandler {
 		ApiResponse<Map<String, String>> response = new ApiResponse<>(false, "Validation failed", errors);
 
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+
+	@ExceptionHandler(EmployeeNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleEmployeeNotFoundException(EmployeeNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 
 	@ExceptionHandler(Exception.class)
