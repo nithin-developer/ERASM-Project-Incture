@@ -1,4 +1,4 @@
-package com.demo.spring_erasm.dto;
+package com.demo.spring_erasm.dto.auth;
 
 import com.demo.spring_erasm.enums.RoleName;
 

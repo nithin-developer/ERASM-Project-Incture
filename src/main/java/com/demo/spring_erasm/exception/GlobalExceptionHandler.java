@@ -58,13 +58,21 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(BadCredentialsException.class)
 	public ResponseEntity<ApiResponse<Object>> handleBadRequest(BadCredentialsException ex) {
-		ApiResponse<Object> response = new ApiResponse<>(false, "Invalid email or password.", null);
+		ApiResponse<Object> response = new ApiResponse<>(false, "Invalid email or password, please try again.", null);
 
 		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
 	}
 
 	@ExceptionHandler(UsernameNotFoundException.class)
 	public ResponseEntity<ApiResponse<Object>> handleUsernameNotFoundException(UsernameNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, "Invalid email or password.", null);
+
+		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+	}
+
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleUsernameNotFoundException(UserNotFoundException ex) {
 
 		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
 

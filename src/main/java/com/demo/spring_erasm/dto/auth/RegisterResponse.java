@@ -1,13 +1,22 @@
-package com.demo.spring_erasm.dto;
+package com.demo.spring_erasm.dto.auth;
 
 import com.demo.spring_erasm.entity.Role;
 
-public class LoginResponse {
+public class RegisterResponse {
 
+	private Long userId;
 	private String employeeName;
+	private String employeeCode;
 	private String email;
 	private Role role;
-	private String token;
+
+	public Long getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Long userId) {
+		this.userId = userId;
+	}
 
 	public String getEmployeeName() {
 		return employeeName;
@@ -15,6 +24,14 @@ public class LoginResponse {
 
 	public void setEmployeeName(String employeeName) {
 		this.employeeName = employeeName;
+	}
+
+	public String getEmployeeCode() {
+		return employeeCode;
+	}
+
+	public void setEmployeeCode(String employeeCode) {
+		this.employeeCode = employeeCode;
 	}
 
 	public String getEmail() {
@@ -31,14 +48,6 @@ public class LoginResponse {
 
 	public void setRole(Role role) {
 		this.role = role;
-	}
-
-	public String getToken() {
-		return token;
-	}
-
-	public void setToken(String token) {
-		this.token = token;
 	}
 
 }

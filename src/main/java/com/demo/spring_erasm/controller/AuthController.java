@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.demo.spring_erasm.dto.LoginRequest;
-import com.demo.spring_erasm.dto.LoginResponse;
-import com.demo.spring_erasm.dto.RegisterRequest;
-import com.demo.spring_erasm.dto.RegisterResponse;
+import com.demo.spring_erasm.dto.auth.LoginRequest;
+import com.demo.spring_erasm.dto.auth.LoginResponse;
+import com.demo.spring_erasm.dto.auth.RegisterRequest;
+import com.demo.spring_erasm.dto.auth.RegisterResponse;
 import com.demo.spring_erasm.service.AuthService;
 import com.demo.spring_erasm.utils.ApiResponse;
 

@@ -3,20 +3,20 @@ package com.demo.spring_erasm.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.demo.spring_erasm.dto.LoginRequest;
-import com.demo.spring_erasm.dto.LoginResponse;
-import com.demo.spring_erasm.dto.RegisterRequest;
-import com.demo.spring_erasm.dto.RegisterResponse;
+import com.demo.spring_erasm.dto.auth.LoginRequest;
+import com.demo.spring_erasm.dto.auth.LoginResponse;
+import com.demo.spring_erasm.dto.auth.RegisterRequest;
+import com.demo.spring_erasm.dto.auth.RegisterResponse;
 import com.demo.spring_erasm.entity.Employee;
 import com.demo.spring_erasm.entity.Role;
 import com.demo.spring_erasm.entity.User;
 import com.demo.spring_erasm.exception.EmployeeAlreadyExistsException;
 import com.demo.spring_erasm.exception.RoleNotFoundException;
 import com.demo.spring_erasm.exception.UserAlreadyExistsException;
+import com.demo.spring_erasm.exception.UserNotFoundException;
 import com.demo.spring_erasm.repository.EmployeeRepository;
 import com.demo.spring_erasm.repository.RoleRepository;
 import com.demo.spring_erasm.repository.UserRepository;
@@ -95,7 +95,7 @@ public class AuthService {
 				new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
 
 		User user = userRepository.findByEmail(loginRequest.getEmail())
-				.orElseThrow(() -> new UsernameNotFoundException("User not found."));
+				.orElseThrow(() -> new UserNotFoundException("User not found."));
 
 		String token = jwtService.generateToken(user.getEmail());
 		LoginResponse response = new LoginResponse();
