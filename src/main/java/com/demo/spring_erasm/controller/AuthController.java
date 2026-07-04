@@ -15,6 +15,8 @@ import com.demo.spring_erasm.dto.RegisterResponse;
 import com.demo.spring_erasm.service.AuthService;
 import com.demo.spring_erasm.utils.ApiResponse;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -23,7 +25,7 @@ public class AuthController {
 	private AuthService authService;
 
 	@PostMapping("/register")
-	public ResponseEntity<ApiResponse<RegisterResponse>> register(@RequestBody RegisterRequest registerRequest) {
+	public ResponseEntity<ApiResponse<RegisterResponse>> register(@Valid @RequestBody RegisterRequest registerRequest) {
 
 		RegisterResponse registerResponse = authService.register(registerRequest);
 
@@ -34,7 +36,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/login")
-	public ResponseEntity<ApiResponse<LoginResponse>> login(@RequestBody LoginRequest loginRequest) {
+	public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest loginRequest) {
 
 		LoginResponse loginResponse = authService.login(loginRequest);
 

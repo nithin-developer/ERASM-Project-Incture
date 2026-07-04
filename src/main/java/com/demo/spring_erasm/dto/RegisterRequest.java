@@ -2,15 +2,37 @@ package com.demo.spring_erasm.dto;
 
 import com.demo.spring_erasm.enums.RoleName;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class RegisterRequest {
 
+	@NotBlank(message = "Employee name is required")
 	private String employeeName;
+
+	@NotBlank(message = "Employee code is required")
 	private String employeeCode;
+
+	@NotBlank(message = "Email is required")
+	@Email(message = "Invalid email format")
 	private String email;
+
+	@NotBlank(message = "Password is required")
+	@Size(min = 8, message = "Password must contain at least 8 characters")
 	private String password;
+
+	@NotNull(message = "Role is required")
 	private RoleName roleName;
+
+	@NotBlank(message = "Designation is required")
 	private String designation;
+
+	@NotBlank(message = "Department is required")
 	private String department;
+
+	@NotBlank(message = "Phone number is required")
 	private String phoneNumber;
 
 	public String getEmployeeName() {
