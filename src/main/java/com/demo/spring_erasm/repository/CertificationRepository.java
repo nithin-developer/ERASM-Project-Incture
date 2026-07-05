@@ -14,5 +14,5 @@ public interface CertificationRepository extends JpaRepository<Certification, Lo
 
 	List<Certification> findByEmployee(Employee employee);
 
-	Optional<Certification> findByIdAndEmployee(Long certificationId, Employee employee);
+	Optional<Certification> findByCertificationIdAndEmployee(Long certificationId, Employee employee);
 }

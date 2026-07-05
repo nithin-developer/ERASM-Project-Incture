@@ -75,7 +75,7 @@ public class CertificationService {
 		Employee employee = employeeRepository.findByEmail(email)
 				.orElseThrow(() -> new EmployeeNotFoundException("Employee not found."));
 
-		Certification certification = certificationRepository.findByIdAndEmployee(id, employee)
+		Certification certification = certificationRepository.findByCertificationIdAndEmployee(id, employee)
 				.orElseThrow(() -> new CertificationNotFoundException("Certification not found."));
 
 		return mapToResponse(certification);
@@ -89,7 +89,7 @@ public class CertificationService {
 		Employee employee = employeeRepository.findByEmail(email)
 				.orElseThrow(() -> new EmployeeNotFoundException("Employee not found."));
 
-		Certification certification = certificationRepository.findByIdAndEmployee(id, employee)
+		Certification certification = certificationRepository.findByCertificationIdAndEmployee(id, employee)
 				.orElseThrow(() -> new CertificationNotFoundException("Certification not found."));
 
 		certification.setName(request.getCertificationName());
@@ -110,7 +110,7 @@ public class CertificationService {
 		Employee employee = employeeRepository.findByEmail(email)
 				.orElseThrow(() -> new EmployeeNotFoundException("Employee not found."));
 
-		Certification certification = certificationRepository.findByIdAndEmployee(id, employee)
+		Certification certification = certificationRepository.findByCertificationIdAndEmployee(id, employee)
 				.orElseThrow(() -> new CertificationNotFoundException("Certification not found."));
 
 		certificationRepository.delete(certification);
