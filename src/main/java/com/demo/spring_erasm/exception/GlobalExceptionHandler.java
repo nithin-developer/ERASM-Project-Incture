@@ -128,6 +128,23 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 
+	@ExceptionHandler(EmployeeSkillAlreadyExistsException.class)
+	public ResponseEntity<ApiResponse<Object>> handleEmployeeSkillAlreadyExistsException(
+			EmployeeSkillAlreadyExistsException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+	}
+
+	@ExceptionHandler(EmployeeSkillNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleEmployeeSkillNotFoundException(EmployeeSkillNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
 		ex.printStackTrace();

@@ -10,7 +10,7 @@ import com.demo.spring_erasm.entity.Skill;
 @Repository
 public interface SkillRepository extends JpaRepository<Skill, Long> {
 
-    Optional<Skill> findBySkillName(String skillName);
+    Optional<Skill> findByName(String skillName);
 
-    boolean existsBySkillName(String skillName);
+    boolean existsByName(String skillName);
 }

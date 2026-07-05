@@ -24,7 +24,7 @@ public class SkillService {
 
     public SkillResponse addSkill(SkillRequest request) {
 
-        if (skillRepository.existsBySkillName(request.getSkillName())) {
+        if (skillRepository.existsByName(request.getSkillName())) {
             throw new SkillAlreadyExistsException("Skill already exists.");
         }
 
@@ -63,7 +63,7 @@ public class SkillService {
                 .orElseThrow(() -> new SkillNotFoundException("Skill not found."));
 
         if (!skill.getName().equalsIgnoreCase(request.getSkillName())
-                && skillRepository.existsBySkillName(request.getSkillName())) {
+                && skillRepository.existsByName(request.getSkillName())) {
             throw new SkillAlreadyExistsException("Skill already exists.");
         }
 
