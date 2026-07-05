@@ -1,16 +1,22 @@
 package com.demo.spring_erasm.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.demo.spring_erasm.enums.RequestStatus;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -21,66 +27,21 @@ public class ResourceRequest extends BaseEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long requestId;
 
-	@ManyToOne
-	@JoinColumn(name = "project_id", nullable = false)
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "project_id")
 	private Project project;
 
-	@ManyToOne
-	@JoinColumn(name = "skill_id", nullable = false)
-	private Skill skill;
-
-	@Column(nullable = false)
-	private Integer requiredCount;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "requested_by")
+	private Employee requestedBy;
 
 	@Enumerated(EnumType.STRING)
-	@Column(nullable = false)
 	private RequestStatus status;
 
-	public Long getRequestId() {
-		return requestId;
-	}
+	@Column(length = 500)
+	private String remarks;
 
-	public Project getProject() {
-		return project;
-	}
-
-	public void setProject(Project project) {
-		this.project = project;
-	}
-
-	public Skill getSkill() {
-		return skill;
-	}
-
-	public void setSkill(Skill skill) {
-		this.skill = skill;
-	}
-
-	public Integer getRequiredCount() {
-		return requiredCount;
-	}
-
-	public void setRequiredCount(Integer requiredCount) {
-		this.requiredCount = requiredCount;
-	}
-
-	public RequestStatus getStatus() {
-		return status;
-	}
-
-	public void setStatus(RequestStatus status) {
-		this.status = status;
-	}
-
-	public ResourceRequest(Project project, Skill skill, Integer requiredCount, RequestStatus status) {
-		this.project = project;
-		this.skill = skill;
-		this.requiredCount = requiredCount;
-		this.status = status;
-	}
-
-	public ResourceRequest() {
-
-	}
+	@OneToMany(mappedBy = "resourceRequest", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<ResourceRequestDetail> requestDetails = new ArrayList<>();
 
 }
