@@ -145,6 +145,14 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 
+	@ExceptionHandler(CertificationNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleCertificationNotFoundException(CertificationNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
 		ex.printStackTrace();
