@@ -8,6 +8,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,22 +24,28 @@ public class Allocation extends BaseEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long allocationId;
 
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "employee_id", nullable = false)
 	private Employee employee;
 
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "project_id", nullable = false)
 	private Project project;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "request_detail_id", nullable = false)
+	private ResourceRequestDetail resourceRequestDetail;
 
 	@Column(nullable = false)
 	private Integer allocationPercentage;
 
+	@Column(nullable = false)
 	private Boolean billable;
 
-	private LocalDate allocationStartDate;
+	@Column(nullable = false)
+	private LocalDate startDate;
 
-	private LocalDate allocationEndDate;
+	private LocalDate endDate;
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
@@ -46,6 +53,10 @@ public class Allocation extends BaseEntity {
 
 	public Long getAllocationId() {
 		return allocationId;
+	}
+
+	public void setAllocationId(Long allocationId) {
+		this.allocationId = allocationId;
 	}
 
 	public Employee getEmployee() {
@@ -64,6 +75,14 @@ public class Allocation extends BaseEntity {
 		this.project = project;
 	}
 
+	public ResourceRequestDetail getResourceRequestDetail() {
+		return resourceRequestDetail;
+	}
+
+	public void setResourceRequestDetail(ResourceRequestDetail resourceRequestDetail) {
+		this.resourceRequestDetail = resourceRequestDetail;
+	}
+
 	public Integer getAllocationPercentage() {
 		return allocationPercentage;
 	}
@@ -80,20 +99,20 @@ public class Allocation extends BaseEntity {
 		this.billable = billable;
 	}
 
-	public LocalDate getAllocationStartDate() {
-		return allocationStartDate;
+	public LocalDate getStartDate() {
+		return startDate;
 	}
 
-	public void setAllocationStartDate(LocalDate allocationStartDate) {
-		this.allocationStartDate = allocationStartDate;
+	public void setStartDate(LocalDate startDate) {
+		this.startDate = startDate;
 	}
 
-	public LocalDate getAllocationEndDate() {
-		return allocationEndDate;
+	public LocalDate getEndDate() {
+		return endDate;
 	}
 
-	public void setAllocationEndDate(LocalDate allocationEndDate) {
-		this.allocationEndDate = allocationEndDate;
+	public void setEndDate(LocalDate endDate) {
+		this.endDate = endDate;
 	}
 
 	public AllocationStatus getStatus() {
@@ -102,21 +121,6 @@ public class Allocation extends BaseEntity {
 
 	public void setStatus(AllocationStatus status) {
 		this.status = status;
-	}
-
-	public Allocation(Employee employee, Project project, Integer allocationPercentage, Boolean billable,
-			LocalDate allocationStartDate, LocalDate allocationEndDate, AllocationStatus status) {
-		this.employee = employee;
-		this.project = project;
-		this.allocationPercentage = allocationPercentage;
-		this.billable = billable;
-		this.allocationStartDate = allocationStartDate;
-		this.allocationEndDate = allocationEndDate;
-		this.status = status;
-	}
-
-	public Allocation() {
-
 	}
 
 }
