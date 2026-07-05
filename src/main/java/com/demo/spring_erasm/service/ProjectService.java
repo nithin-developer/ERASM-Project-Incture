@@ -1,0 +1,107 @@
+package com.demo.spring_erasm.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.demo.spring_erasm.dto.project.ProjectRequest;
+import com.demo.spring_erasm.dto.project.ProjectResponse;
+import com.demo.spring_erasm.entity.Project;
+import com.demo.spring_erasm.exception.ProjectAlreadyExistsException;
+import com.demo.spring_erasm.exception.ProjectNotFoundException;
+import com.demo.spring_erasm.repository.ProjectRepository;
+
+@Service
+public class ProjectService {
+
+	@Autowired
+	private ProjectRepository projectRepository;
+
+	public static ProjectResponse mapToResponse(Project project) {
+
+		ProjectResponse response = new ProjectResponse();
+		response.setProjectId(project.getProjectId());
+		response.setProjectName(project.getName());
+		response.setClientName(project.getClientName());
+		response.setStartDate(project.getStartDate());
+		response.setEndDate(project.getEndDate());
+		response.setTechnologyStack(project.getTechnologyStack());
+		response.setBudget(project.getBudget());
+		response.setStatus(project.getStatus());
+
+		return response;
+	}
+
+	public ProjectResponse createProject(ProjectRequest request) {
+
+		if (projectRepository.existsByName(request.getProjectName())) {
+			throw new ProjectAlreadyExistsException("Project already exists.");
+		}
+
+		Project project = new Project();
+
+		project.setName(request.getProjectName());
+		project.setClientName(request.getClientName());
+		project.setStartDate(request.getStartDate());
+		project.setEndDate(request.getEndDate());
+		project.setTechnologyStack(request.getTechnologyStack());
+		project.setBudget(request.getBudget());
+		project.setStatus(request.getStatus());
+
+		projectRepository.save(project);
+
+		return mapToResponse(project);
+
+	}
+
+	public List<ProjectResponse> getAllProjects() {
+
+		return projectRepository.findAll().stream().map(ProjectService::mapToResponse).toList();
+
+	}
+
+	public ProjectResponse getProjectById(Long id) {
+
+		Project project = projectRepository.findById(id)
+				.orElseThrow(() -> new ProjectNotFoundException("Project not found."));
+
+		return mapToResponse(project);
+
+	}
+
+	public ProjectResponse updateProject(Long id, ProjectRequest request) {
+
+		Project project = projectRepository.findById(id)
+				.orElseThrow(() -> new ProjectNotFoundException("Project not found."));
+
+		if (!project.getName().equalsIgnoreCase(request.getProjectName())
+				&& projectRepository.existsByName(request.getProjectName())) {
+
+			throw new ProjectAlreadyExistsException("Project already exists.");
+		}
+
+		project.setName(request.getProjectName());
+		project.setClientName(request.getClientName());
+		project.setStartDate(request.getStartDate());
+		project.setEndDate(request.getEndDate());
+		project.setTechnologyStack(request.getTechnologyStack());
+		project.setBudget(request.getBudget());
+		project.setStatus(request.getStatus());
+
+		projectRepository.save(project);
+
+		return mapToResponse(project);
+
+	}
+
+	public void deleteProject(Long id) {
+
+		Project project = projectRepository.findById(id)
+				.orElseThrow(() -> new ProjectNotFoundException("Project not found."));
+
+		projectRepository.delete(project);
+
+	}
+
+}
