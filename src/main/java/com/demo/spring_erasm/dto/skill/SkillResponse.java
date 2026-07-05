@@ -30,4 +30,9 @@ public class SkillResponse {
 		this.description = description;
 	}
 
+	public SkillResponse(Long skillId, String skillName, String description) {
+		this.skillId = skillId;
+		this.skillName = skillName;
+		this.description = description;
+	}
 }
