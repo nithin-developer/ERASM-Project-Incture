@@ -17,6 +17,7 @@ import com.demo.spring_erasm.entity.Skill;
 import com.demo.spring_erasm.enums.RequestStatus;
 import com.demo.spring_erasm.exception.EmployeeNotFoundException;
 import com.demo.spring_erasm.exception.ProjectNotFoundException;
+import com.demo.spring_erasm.exception.InvalidRequestStatusException;
 import com.demo.spring_erasm.exception.ResourceRequestNotFoundException;
 import com.demo.spring_erasm.exception.SkillNotFoundException;
 import com.demo.spring_erasm.repository.EmployeeRepository;
@@ -172,6 +173,91 @@ public class ResourceRequestService {
 		}
 
 		resourceRequestRepository.delete(request);
+
+	}
+
+	public ResourceRequestResponse submitRequest(Long id) {
+
+		ResourceRequest request = resourceRequestRepository.findById(id)
+				.orElseThrow(() -> new ResourceRequestNotFoundException("Resource request not found."));
+
+		if (request.getStatus() != RequestStatus.DRAFT) {
+			throw new InvalidRequestStatusException("Only draft requests can be submitted.");
+		}
+
+		request.setStatus(RequestStatus.SUBMITTED);
+
+		resourceRequestRepository.save(request);
+
+		return mapToResponse(request);
+
+	}
+
+	public ResourceRequestResponse approveRequest(Long id) {
+
+		ResourceRequest request = resourceRequestRepository.findById(id)
+				.orElseThrow(() -> new ResourceRequestNotFoundException("Resource request not found."));
+
+		if (request.getStatus() != RequestStatus.SUBMITTED) {
+			throw new InvalidRequestStatusException("Only submitted requests can be approved.");
+		}
+
+		request.setStatus(RequestStatus.APPROVED);
+
+		resourceRequestRepository.save(request);
+
+		return mapToResponse(request);
+
+	}
+
+	public ResourceRequestResponse rejectRequest(Long id) {
+
+		ResourceRequest request = resourceRequestRepository.findById(id)
+				.orElseThrow(() -> new ResourceRequestNotFoundException("Resource request not found."));
+
+		if (request.getStatus() != RequestStatus.SUBMITTED) {
+			throw new InvalidRequestStatusException("Only submitted requests can be rejected.");
+		}
+
+		request.setStatus(RequestStatus.REJECTED);
+
+		resourceRequestRepository.save(request);
+
+		return mapToResponse(request);
+
+	}
+
+	public ResourceRequestResponse allocateRequest(Long id) {
+
+		ResourceRequest request = resourceRequestRepository.findById(id)
+				.orElseThrow(() -> new ResourceRequestNotFoundException("Resource request not found."));
+
+		if (request.getStatus() != RequestStatus.APPROVED) {
+			throw new InvalidRequestStatusException("Only approved requests can be allocated.");
+		}
+
+		request.setStatus(RequestStatus.ALLOCATED);
+
+		resourceRequestRepository.save(request);
+
+		return mapToResponse(request);
+
+	}
+
+	public ResourceRequestResponse completeRequest(Long id) {
+
+		ResourceRequest request = resourceRequestRepository.findById(id)
+				.orElseThrow(() -> new ResourceRequestNotFoundException("Resource request not found."));
+
+		if (request.getStatus() != RequestStatus.ALLOCATED) {
+			throw new InvalidRequestStatusException("Only allocated requests can be completed.");
+		}
+
+		request.setStatus(RequestStatus.COMPLETED);
+
+		resourceRequestRepository.save(request);
+
+		return mapToResponse(request);
 
 	}
 }

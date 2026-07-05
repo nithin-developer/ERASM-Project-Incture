@@ -86,4 +86,58 @@ public class ResourceRequestController {
 		return ResponseEntity.ok(apiResponse);
 	}
 
+	@PostMapping("/{id}/submit")
+	@PreAuthorize("hasRole('DELIVERY_MANAGER')")
+	public ResponseEntity<ApiResponse<ResourceRequestResponse>> submitRequest(@PathVariable Long id) {
+
+		ResourceRequestResponse response = resourceRequestService.submitRequest(id);
+		ApiResponse<ResourceRequestResponse> apiResponse = new ApiResponse<>(true,
+				"Resource request submitted successfully.", response);
+
+		return ResponseEntity.ok(apiResponse);
+	}
+
+	@PostMapping("/{id}/approve")
+	@PreAuthorize("hasRole('RESOURCE_MANAGER')")
+	public ResponseEntity<ApiResponse<ResourceRequestResponse>> approveRequest(@PathVariable Long id) {
+
+		ResourceRequestResponse response = resourceRequestService.approveRequest(id);
+		ApiResponse<ResourceRequestResponse> apiResponse = new ApiResponse<>(true,
+				"Resource request approved successfully.", response);
+
+		return ResponseEntity.ok(apiResponse);
+	}
+
+	@PostMapping("/{id}/reject")
+	@PreAuthorize("hasRole('RESOURCE_MANAGER')")
+	public ResponseEntity<ApiResponse<ResourceRequestResponse>> rejectRequest(@PathVariable Long id) {
+
+		ResourceRequestResponse response = resourceRequestService.rejectRequest(id);
+		ApiResponse<ResourceRequestResponse> apiResponse = new ApiResponse<>(true,
+				"Resource request rejected successfully.", response);
+
+		return ResponseEntity.ok(apiResponse);
+	}
+
+	@PostMapping("/{id}/allocate")
+	@PreAuthorize("hasRole('RESOURCE_MANAGER')")
+	public ResponseEntity<ApiResponse<ResourceRequestResponse>> allocateRequest(@PathVariable Long id) {
+
+		ResourceRequestResponse response = resourceRequestService.allocateRequest(id);
+		ApiResponse<ResourceRequestResponse> apiResponse = new ApiResponse<>(true,
+				"Resource request allocated successfully.", response);
+
+		return ResponseEntity.ok(apiResponse);
+	}
+
+	@PostMapping("/{id}/complete")
+	@PreAuthorize("hasRole('RESOURCE_MANAGER')")
+	public ResponseEntity<ApiResponse<ResourceRequestResponse>> completeRequest(@PathVariable Long id) {
+
+		ResourceRequestResponse response = resourceRequestService.completeRequest(id);
+		ApiResponse<ResourceRequestResponse> apiResponse = new ApiResponse<>(true,
+				"Resource request completed successfully.", response);
+
+		return ResponseEntity.ok(apiResponse);
+	}
 }
