@@ -29,4 +29,47 @@ public class ResourceRequestDetail {
 	@Column(nullable = false)
 	private Integer requiredCount;
 
+	@Column(nullable = false)
+	private Integer allocatedCount = 0;
+
+	public Long getRequestDetailId() {
+		return requestDetailId;
+	}
+
+	public void setRequestDetailId(Long requestDetailId) {
+		this.requestDetailId = requestDetailId;
+	}
+
+	public ResourceRequest getResourceRequest() {
+		return resourceRequest;
+	}
+
+	public void setResourceRequest(ResourceRequest resourceRequest) {
+		this.resourceRequest = resourceRequest;
+	}
+
+	public Skill getSkill() {
+		return skill;
+	}
+
+	public void setSkill(Skill skill) {
+		this.skill = skill;
+	}
+
+	public Integer getRequiredCount() {
+		return requiredCount;
+	}
+
+	public void setRequiredCount(Integer requiredCount) {
+		this.requiredCount = requiredCount;
+	}
+
+	public Integer getAllocatedCount() {
+		return allocatedCount;
+	}
+
+	public void setAllocatedCount(Integer allocatedCount) {
+		this.allocatedCount = allocatedCount;
+	}
+
 }

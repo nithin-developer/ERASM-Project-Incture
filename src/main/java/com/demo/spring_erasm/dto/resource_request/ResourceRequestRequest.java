@@ -2,17 +2,19 @@ package com.demo.spring_erasm.dto.resource_request;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 public class ResourceRequestRequest {
 
-	@NotNull
+	@NotNull(message = "Project is required.")
 	private Long projectId;
 
 	private String remarks;
 
-	@NotEmpty
+	@Valid
+	@NotEmpty(message = "At least one skill is required.")
 	private List<ResourceRequestSkillRequest> skills;
 
 	public Long getProjectId() {

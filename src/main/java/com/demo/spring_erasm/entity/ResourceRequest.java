@@ -44,4 +44,52 @@ public class ResourceRequest extends BaseEntity {
 	@OneToMany(mappedBy = "resourceRequest", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<ResourceRequestDetail> requestDetails = new ArrayList<>();
 
+	public Long getRequestId() {
+		return requestId;
+	}
+
+	public void setRequestId(Long requestId) {
+		this.requestId = requestId;
+	}
+
+	public Project getProject() {
+		return project;
+	}
+
+	public void setProject(Project project) {
+		this.project = project;
+	}
+
+	public Employee getRequestedBy() {
+		return requestedBy;
+	}
+
+	public void setRequestedBy(Employee requestedBy) {
+		this.requestedBy = requestedBy;
+	}
+
+	public RequestStatus getStatus() {
+		return status;
+	}
+
+	public void setStatus(RequestStatus status) {
+		this.status = status;
+	}
+
+	public String getRemarks() {
+		return remarks;
+	}
+
+	public void setRemarks(String remarks) {
+		this.remarks = remarks;
+	}
+
+	public List<ResourceRequestDetail> getRequestDetails() {
+		return requestDetails;
+	}
+
+	public void setRequestDetails(List<ResourceRequestDetail> requestDetails) {
+		this.requestDetails = requestDetails;
+	}
+
 }

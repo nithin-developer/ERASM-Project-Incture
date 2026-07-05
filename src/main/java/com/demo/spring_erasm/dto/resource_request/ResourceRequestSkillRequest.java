@@ -5,10 +5,11 @@ import jakarta.validation.constraints.NotNull;
 
 public class ResourceRequestSkillRequest {
 
-	@NotNull
+	@NotNull(message = "Skill is required.")
 	private Long skillId;
 
-	@Min(1)
+	@NotNull(message = "Required count is required.")
+	@Min(value = 1, message = "Required count must be at least 1.")
 	private Integer requiredCount;
 
 	public Long getSkillId() {
