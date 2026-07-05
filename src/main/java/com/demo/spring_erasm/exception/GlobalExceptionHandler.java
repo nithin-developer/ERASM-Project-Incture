@@ -153,6 +153,22 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 
+	@ExceptionHandler(ProjectAlreadyExistsException.class)
+	public ResponseEntity<ApiResponse<Object>> handleProjectAlreadyExistsException(ProjectAlreadyExistsException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+	}
+
+	@ExceptionHandler(ProjectNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleProjectNotFoundException(ProjectNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
 		ex.printStackTrace();
