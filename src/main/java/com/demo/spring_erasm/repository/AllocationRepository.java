@@ -22,4 +22,5 @@ public interface AllocationRepository extends JpaRepository<Allocation, Long> {
 
 	List<Allocation> findByResourceRequestDetail(ResourceRequestDetail requestDetail);
 
+	long countByStatus(AllocationStatus status);
 }

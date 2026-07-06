@@ -18,4 +18,6 @@ public interface ResourceRequestRepository extends JpaRepository<ResourceRequest
 
 	List<ResourceRequest> findByProjectProjectId(Long projectId);
 
+	long countByStatus(RequestStatus status);
+
 }
