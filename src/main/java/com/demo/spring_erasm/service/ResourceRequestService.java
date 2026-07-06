@@ -3,8 +3,13 @@ package com.demo.spring_erasm.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.resource_request.ResourceRequestRequest;
 import com.demo.spring_erasm.dto.resource_request.ResourceRequestResponse;
 import com.demo.spring_erasm.dto.resource_request.ResourceRequestSkillRequest;
@@ -116,6 +121,37 @@ public class ResourceRequestService {
 	public List<ResourceRequestResponse> getAllRequests() {
 
 		return resourceRequestRepository.findAll().stream().map(ResourceRequestService::mapToResponse).toList();
+
+	}
+
+	public PageResponse<ResourceRequestResponse> getResourceRequests(int page, int size, String sortBy,
+			String direction, String keyword) {
+
+		Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+		Pageable pageable = PageRequest.of(page, size, sort);
+		Page<ResourceRequest> requestPage;
+
+		if (keyword == null || keyword.isBlank()) {
+			requestPage = resourceRequestRepository.findAll(pageable);
+		} else {
+			requestPage = resourceRequestRepository
+					.findByProject_NameContainingIgnoreCaseOrRequestedBy_EmployeeNameContainingIgnoreCase(keyword,
+							keyword, pageable);
+		}
+
+		List<ResourceRequestResponse> requests = requestPage.getContent().stream()
+				.map(ResourceRequestService::mapToResponse).toList();
+
+		PageResponse<ResourceRequestResponse> response = new PageResponse<>();
+		response.setContent(requests);
+		response.setPage(requestPage.getNumber());
+		response.setSize(requestPage.getSize());
+		response.setTotalElements(requestPage.getTotalElements());
+		response.setTotalPages(requestPage.getTotalPages());
+		response.setFirst(requestPage.isFirst());
+		response.setLast(requestPage.isLast());
+
+		return response;
 
 	}
 

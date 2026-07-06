@@ -2,8 +2,13 @@ package com.demo.spring_erasm.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.allocation.AllocationRequest;
 import com.demo.spring_erasm.dto.allocation.AllocationResponse;
 import com.demo.spring_erasm.dto.allocation.EmployeeUtilizationResponse;
@@ -123,6 +128,35 @@ public class AllocationService {
 	public List<AllocationResponse> getAllAllocations() {
 
 		return allocationRepository.findAll().stream().map(AllocationService::mapToResponse).toList();
+
+	}
+
+	public PageResponse<AllocationResponse> getAllocations(int page, int size, String sortBy, String direction,
+			String keyword) {
+
+		Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+		Pageable pageable = PageRequest.of(page, size, sort);
+		Page<Allocation> allocationPage;
+
+		if (keyword == null || keyword.isBlank()) {
+			allocationPage = allocationRepository.findAll(pageable);
+		} else {
+			allocationPage = allocationRepository.searchAllocations(keyword, pageable);
+		}
+
+		List<AllocationResponse> allocations = allocationPage.getContent().stream().map(AllocationService::mapToResponse)
+				.toList();
+
+		PageResponse<AllocationResponse> response = new PageResponse<>();
+		response.setContent(allocations);
+		response.setPage(allocationPage.getNumber());
+		response.setSize(allocationPage.getSize());
+		response.setTotalElements(allocationPage.getTotalElements());
+		response.setTotalPages(allocationPage.getTotalPages());
+		response.setFirst(allocationPage.isFirst());
+		response.setLast(allocationPage.isLast());
+
+		return response;
 
 	}
 

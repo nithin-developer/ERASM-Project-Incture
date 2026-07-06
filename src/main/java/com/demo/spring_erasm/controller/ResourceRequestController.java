@@ -10,11 +10,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.resource_request.ResourceRequestRequest;
 import com.demo.spring_erasm.dto.resource_request.ResourceRequestResponse;
 import com.demo.spring_erasm.utils.ApiResponse;
@@ -51,6 +53,18 @@ public class ResourceRequestController {
 				"Resource requests fetched successfully.", response);
 
 		return ResponseEntity.ok(apiResponse);
+	}
+
+	@GetMapping("/page")
+	@PreAuthorize("hasAnyRole('ADMIN','DELIVERY_MANAGER','RESOURCE_MANAGER')")
+	public ResponseEntity<ApiResponse<PageResponse<ResourceRequestResponse>>> getRequests(
+			@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size,
+			@RequestParam(defaultValue = "requestId") String sortBy,
+			@RequestParam(defaultValue = "asc") String direction,
+			@RequestParam(required = false) String keyword) {
+
+		return ResponseEntity.ok(new ApiResponse<>(true, "Resource requests fetched successfully.",
+				resourceRequestService.getResourceRequests(page, size, sortBy, direction, keyword)));
 	}
 
 	@GetMapping("/{id}")

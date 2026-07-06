@@ -10,11 +10,13 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.employee.EmployeeRequest;
 import com.demo.spring_erasm.dto.employee.EmployeeResponse;
 import com.demo.spring_erasm.service.EmployeeService;
@@ -36,6 +38,18 @@ public class EmployeeController {
 		List<EmployeeResponse> employees = employeeService.getAllEmployees();
 
 		return ResponseEntity.ok(new ApiResponse<>(true, "Employees fetched successfully.", employees));
+	}
+
+	@GetMapping("/page")
+	@PreAuthorize("hasRole('ADMIN')")
+	public ResponseEntity<ApiResponse<PageResponse<EmployeeResponse>>> getEmployees(
+			@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size,
+			@RequestParam(defaultValue = "employeeName") String sortBy,
+			@RequestParam(defaultValue = "asc") String direction,
+			@RequestParam(required = false) String keyword) {
+
+		return ResponseEntity.ok(new ApiResponse<>(true, "Employees fetched successfully.",
+				employeeService.getEmployees(page, size, sortBy, direction, keyword)));
 	}
 
 	@GetMapping("/{id}")

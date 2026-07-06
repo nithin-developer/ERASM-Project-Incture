@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.allocation.AllocationRequest;
 import com.demo.spring_erasm.dto.allocation.AllocationResponse;
 import com.demo.spring_erasm.dto.allocation.EmployeeUtilizationResponse;
@@ -51,6 +53,18 @@ public class AllocationController {
 				response);
 
 		return ResponseEntity.ok(apiResponse);
+	}
+
+	@GetMapping("/page")
+	@PreAuthorize("hasAnyRole('ADMIN','RESOURCE_MANAGER','DELIVERY_MANAGER')")
+	public ResponseEntity<ApiResponse<PageResponse<AllocationResponse>>> getAllocations(
+			@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size,
+			@RequestParam(defaultValue = "allocationId") String sortBy,
+			@RequestParam(defaultValue = "asc") String direction,
+			@RequestParam(required = false) String keyword) {
+
+		return ResponseEntity.ok(new ApiResponse<>(true, "Allocations fetched successfully.",
+				allocationService.getAllocations(page, size, sortBy, direction, keyword)));
 	}
 
 	@GetMapping("/{id}")

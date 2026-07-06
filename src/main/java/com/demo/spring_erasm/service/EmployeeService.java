@@ -2,10 +2,16 @@ package com.demo.spring_erasm.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.employee.EmployeeRequest;
 import com.demo.spring_erasm.dto.employee.EmployeeResponse;
 import com.demo.spring_erasm.entity.Employee;
@@ -37,6 +43,37 @@ public class EmployeeService {
 	public List<EmployeeResponse> getAllEmployees() {
 
 		return employeeRepository.findAll().stream().map(EmployeeService::mapToResponse).toList();
+
+	}
+
+	public PageResponse<EmployeeResponse> getEmployees(int page, int size, String sortBy, String direction,
+			String keyword) {
+
+		Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+		Pageable pageable = PageRequest.of(page, size, sort);
+		Page<Employee> employeePage;
+
+		if (keyword == null || keyword.isBlank()) {
+			employeePage = employeeRepository.findAll(pageable);
+		} else {
+			employeePage = employeeRepository
+					.findByEmployeeNameContainingIgnoreCaseOrDepartmentContainingIgnoreCaseOrDesignationContainingIgnoreCase(
+							keyword, keyword, keyword, pageable);
+		}
+
+		List<EmployeeResponse> employees = employeePage.getContent().stream().map(EmployeeService::mapToResponse)
+				.toList();
+
+		PageResponse<EmployeeResponse> response = new PageResponse<>();
+		response.setContent(employees);
+		response.setPage(employeePage.getNumber());
+		response.setSize(employeePage.getSize());
+		response.setTotalElements(employeePage.getTotalElements());
+		response.setTotalPages(employeePage.getTotalPages());
+		response.setFirst(employeePage.isFirst());
+		response.setLast(employeePage.isLast());
+
+		return response;
 
 	}
 

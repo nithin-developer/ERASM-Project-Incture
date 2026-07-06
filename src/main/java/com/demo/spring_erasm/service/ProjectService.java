@@ -3,8 +3,13 @@ package com.demo.spring_erasm.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.project.ProjectRequest;
 import com.demo.spring_erasm.dto.project.ProjectResponse;
 import com.demo.spring_erasm.entity.Project;
@@ -58,6 +63,35 @@ public class ProjectService {
 	public List<ProjectResponse> getAllProjects() {
 
 		return projectRepository.findAll().stream().map(ProjectService::mapToResponse).toList();
+
+	}
+
+	public PageResponse<ProjectResponse> getProjects(int page, int size, String sortBy, String direction,
+			String keyword) {
+
+		Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+		Pageable pageable = PageRequest.of(page, size, sort);
+		Page<Project> projectPage;
+
+		if (keyword == null || keyword.isBlank()) {
+			projectPage = projectRepository.findAll(pageable);
+		} else {
+			projectPage = projectRepository.findByNameContainingIgnoreCaseOrClientNameContainingIgnoreCase(keyword,
+					keyword, pageable);
+		}
+
+		List<ProjectResponse> projects = projectPage.getContent().stream().map(ProjectService::mapToResponse).toList();
+
+		PageResponse<ProjectResponse> response = new PageResponse<>();
+		response.setContent(projects);
+		response.setPage(projectPage.getNumber());
+		response.setSize(projectPage.getSize());
+		response.setTotalElements(projectPage.getTotalElements());
+		response.setTotalPages(projectPage.getTotalPages());
+		response.setFirst(projectPage.isFirst());
+		response.setLast(projectPage.isLast());
+
+		return response;
 
 	}
 
