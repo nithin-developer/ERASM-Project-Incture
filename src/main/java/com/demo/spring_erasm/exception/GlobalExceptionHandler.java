@@ -187,6 +187,23 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
 
+	@ExceptionHandler(ResourceRequestDetailNotFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleResourceRequestDetailNotFoundException(
+			ResourceRequestDetailNotFoundException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
+
+	@ExceptionHandler(AllocationException.class)
+	public ResponseEntity<ApiResponse<Object>> handleAllocationException(AllocationException ex) {
+
+		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
 		ex.printStackTrace();
