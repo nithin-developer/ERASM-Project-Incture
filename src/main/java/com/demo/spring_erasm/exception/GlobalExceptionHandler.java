@@ -14,9 +14,12 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import lombok.extern.slf4j.Slf4j;
+
 import com.demo.spring_erasm.utils.ApiResponse;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
 
 	@ExceptionHandler(UserAlreadyExistsException.class)
@@ -59,6 +62,7 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(BadCredentialsException.class)
 	public ResponseEntity<ApiResponse<Object>> handleBadRequest(BadCredentialsException ex) {
+		log.warn("Unauthorized access attempt. Bad credentials provided.");
 		ApiResponse<Object> response = new ApiResponse<>(false, "Invalid email or password, please try again.", null);
 
 		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
@@ -66,7 +70,7 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(UsernameNotFoundException.class)
 	public ResponseEntity<ApiResponse<Object>> handleUsernameNotFoundException(UsernameNotFoundException ex) {
-
+		log.warn("Unauthorized access attempt. Username not found.");
 		ApiResponse<Object> response = new ApiResponse<>(false, "Invalid email or password.", null);
 
 		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
@@ -83,6 +87,8 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationException(
 			MethodArgumentNotValidException ex) {
+
+		log.warn("Invalid request payload received. Validation failed.");
 
 		Map<String, String> errors = new HashMap<>();
 
@@ -105,6 +111,8 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(AccessDeniedException.class)
 	public ResponseEntity<ApiResponse<Object>> handleAccessDeniedException(AccessDeniedException ex) {
+		
+		log.warn("Unauthorized access attempt. Access denied.");
 
 		ApiResponse<Object> response = new ApiResponse<>(false, "You do not have permission to access this resource.",
 				null);
@@ -173,6 +181,8 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ApiResponse<Object>> handleInvalidRequestStatusException(
 			InvalidRequestStatusException ex) {
 
+		log.warn("Invalid request status transition attempt: {}", ex.getMessage());
+
 		ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
 
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
@@ -204,9 +214,17 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
 
+	@ExceptionHandler(org.springframework.dao.DataAccessException.class)
+	public ResponseEntity<ApiResponse<Object>> handleDatabaseException(org.springframework.dao.DataAccessException ex) {
+		log.error("Database failure occurred: {}", ex.getMessage(), ex);
+		ApiResponse<Object> response = new ApiResponse<>(false, "A database error occurred. Please try again later.", null);
+
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
-		ex.printStackTrace();
+		log.error("System exception occurred", ex);
 		ApiResponse<Object> response = new ApiResponse<>(false, "Something went wrong. please try again later", null);
 
 		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);

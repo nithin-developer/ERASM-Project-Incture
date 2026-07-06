@@ -12,8 +12,10 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 
 @Component
+@Slf4j
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 	private final JwtService jwtService;
@@ -37,7 +39,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 			throws ServletException, IOException {
 
 		String token = extractJwtToken(request);
-		String email = jwtService.validateAndExtractEmail(token);
+		String email = null;
+		
+		try {
+			email = jwtService.validateAndExtractEmail(token);
+		} catch (Exception e) {
+			log.warn("Unauthorized access attempt. JWT token validation failed.");
+		}
 
 		if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 

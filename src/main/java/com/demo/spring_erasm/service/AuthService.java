@@ -6,6 +6,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import lombok.extern.slf4j.Slf4j;
+
 import com.demo.spring_erasm.dto.auth.LoginRequest;
 import com.demo.spring_erasm.dto.auth.LoginResponse;
 import com.demo.spring_erasm.dto.auth.RegisterRequest;
@@ -23,6 +25,7 @@ import com.demo.spring_erasm.repository.UserRepository;
 import com.demo.spring_erasm.security.JwtService;
 
 @Service
+@Slf4j
 public class AuthService {
 
 	@Autowired
@@ -104,6 +107,8 @@ public class AuthService {
 		response.setEmployeeName(user.getEmployee().getEmployeeName());
 		response.setRole(user.getEmployee().getRole());
 		response.setToken(token);
+
+		log.info("User successfully logged in: {}", loginRequest.getEmail());
 
 		return response;
 

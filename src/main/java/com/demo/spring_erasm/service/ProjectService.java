@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import lombok.extern.slf4j.Slf4j;
+
 import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.project.ProjectRequest;
 import com.demo.spring_erasm.dto.project.ProjectResponse;
@@ -18,6 +20,7 @@ import com.demo.spring_erasm.exception.ProjectNotFoundException;
 import com.demo.spring_erasm.repository.ProjectRepository;
 
 @Service
+@Slf4j
 public class ProjectService {
 
 	@Autowired
@@ -55,6 +58,8 @@ public class ProjectService {
 		project.setStatus(request.getStatus());
 
 		projectRepository.save(project);
+
+		log.info("Project created successfully: {} (Client: {})", request.getProjectName(), request.getClientName());
 
 		return mapToResponse(project);
 

@@ -8,6 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import lombok.extern.slf4j.Slf4j;
+
 import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.allocation.AllocationRequest;
 import com.demo.spring_erasm.dto.allocation.AllocationResponse;
@@ -27,6 +29,7 @@ import com.demo.spring_erasm.repository.ResourceRequestDetailRepository;
 import com.demo.spring_erasm.repository.ResourceRequestRepository;
 
 @Service
+@Slf4j
 public class AllocationService {
 
 	private final AllocationRepository allocationRepository;
@@ -97,6 +100,8 @@ public class AllocationService {
 		requestDetail.setAllocatedCount(requestDetail.getAllocatedCount() + 1);
 
 		updateRequestStatus(requestDetail.getResourceRequest());
+
+		log.info("Resource allocated successfully: Employee {} to Project {} ({}%)", employee.getEmployeeName(), requestDetail.getResourceRequest().getProject().getName(), request.getAllocationPercentage());
 
 		return mapToResponse(allocation);
 

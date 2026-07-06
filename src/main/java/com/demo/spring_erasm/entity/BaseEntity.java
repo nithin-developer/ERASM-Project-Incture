@@ -42,7 +42,8 @@ public abstract class BaseEntity {
 	private String getCurrentUser() {
 		try {
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-			if (authentication != null && authentication.isAuthenticated() && !authentication.getName().equals("anonymousUser")) {
+			if (authentication != null && authentication.isAuthenticated()
+					&& !authentication.getName().equals("anonymousUser")) {
 				return authentication.getName();
 			}
 		} catch (Exception e) {
