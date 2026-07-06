@@ -5,6 +5,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @MappedSuperclass
 public abstract class BaseEntity {
@@ -26,14 +28,27 @@ public abstract class BaseEntity {
 		createdAt = LocalDateTime.now();
 		updatedAt = LocalDateTime.now();
 
-		createdBy = "SYSTEM";
-		updatedBy = "SYSTEM";
+		String currentUser = getCurrentUser();
+		createdBy = currentUser;
+		updatedBy = currentUser;
 	}
 
 	@PreUpdate
 	protected void onUpdate() {
 		updatedAt = LocalDateTime.now();
-		updatedBy = "SYSTEM";
+		updatedBy = getCurrentUser();
+	}
+
+	private String getCurrentUser() {
+		try {
+			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+			if (authentication != null && authentication.isAuthenticated() && !authentication.getName().equals("anonymousUser")) {
+				return authentication.getName();
+			}
+		} catch (Exception e) {
+			// ignore
+		}
+		return "SYSTEM";
 	}
 
 	public LocalDateTime getCreatedAt() {
