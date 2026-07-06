@@ -9,7 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.project.ProjectRequest;
@@ -20,8 +21,9 @@ import com.demo.spring_erasm.exception.ProjectNotFoundException;
 import com.demo.spring_erasm.repository.ProjectRepository;
 
 @Service
-@Slf4j
 public class ProjectService {
+
+	private static final Logger log = LoggerFactory.getLogger(ProjectService.class);
 
 	@Autowired
 	private ProjectRepository projectRepository;

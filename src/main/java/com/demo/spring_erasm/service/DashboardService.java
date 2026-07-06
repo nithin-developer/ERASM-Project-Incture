@@ -31,7 +31,7 @@ public class DashboardService {
 		long totalEmployees = employeeRepository.count();
 		long totalProjects = projectRepository.count();
 		long totalSkills = skillRepository.count();
-
+ 
 		long pendingRequests = requestRepository.countByStatus(RequestStatus.SUBMITTED);
 		long approvedRequests = requestRepository.countByStatus(RequestStatus.APPROVED);
 		long activeAllocations = allocationRepository.countByStatus(AllocationStatus.ACTIVE);

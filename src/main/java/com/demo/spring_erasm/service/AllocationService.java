@@ -8,7 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.demo.spring_erasm.dto.common.PageResponse;
 import com.demo.spring_erasm.dto.allocation.AllocationRequest;
@@ -29,8 +30,9 @@ import com.demo.spring_erasm.repository.ResourceRequestDetailRepository;
 import com.demo.spring_erasm.repository.ResourceRequestRepository;
 
 @Service
-@Slf4j
 public class AllocationService {
+
+	private static final Logger log = LoggerFactory.getLogger(AllocationService.class);
 
 	private final AllocationRepository allocationRepository;
 	private final EmployeeRepository employeeRepository;

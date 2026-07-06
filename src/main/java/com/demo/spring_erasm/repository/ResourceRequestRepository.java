@@ -18,6 +18,8 @@ public interface ResourceRequestRepository extends JpaRepository<ResourceRequest
 
 	List<ResourceRequest> findByStatus(RequestStatus status);
 
+	long countByStatus(RequestStatus status);
+
 	List<ResourceRequest> findByProjectProjectId(Long projectId);
 
 	Page<ResourceRequest> findAll(Pageable pageable);
@@ -27,7 +29,6 @@ public interface ResourceRequestRepository extends JpaRepository<ResourceRequest
 
 	Page<ResourceRequest> findByProject_NameContainingIgnoreCase(String projectName, Pageable pageable);
 
-	Page<ResourceRequest> findByRequestedBy_EmployeeNameContainingIgnoreCase(String requestedByName,
-			Pageable pageable);
+	Page<ResourceRequest> findByRequestedBy_EmployeeNameContainingIgnoreCase(String requestedByName, Pageable pageable);
 
 }

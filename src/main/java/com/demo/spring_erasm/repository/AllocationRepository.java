@@ -39,4 +39,5 @@ public interface AllocationRepository extends JpaRepository<Allocation, Long> {
 			""")
 	Page<Allocation> searchAllocations(@Param("keyword") String keyword, Pageable pageable);
 
+	long countByStatus(AllocationStatus status);
 }
